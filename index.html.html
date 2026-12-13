@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по химии ОГЭ и ЕГЭ | Самат Рифович Сахибгареев — к.х.н., доцент УГНТУ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-light: #f4f7fb;
+            --primary: #4f46e5;
+            --primary-glow: rgba(79, 70, 229, 0.35);
+            --secondary: #06b6d4;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --orange: #f59e0b;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: var(--bg-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, .logo { font-family: 'Montserrat', sans-serif; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        header {
+            background: rgba(9, 13, 22, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+        .logo { color: #fff; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo span { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-menu { display: flex; gap: 26px; }
+        .nav-menu a { color: #cbd5e1; text-decoration: none; font-weight: 500; font-size: 0.92rem; transition: 0.2s; }
+        .nav-menu a:hover { color: #38bdf8; }
+        .header-contacts { display: flex; align-items: center; gap: 16px; }
+        .phone-link { color: #fff; font-weight: 700; text-decoration: none; font-size: 1rem; display: flex; align-items: center; gap: 6px; }
+        .phone-link:hover { color: #34d399; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff; padding: 14px 28px; border-radius: 12px;
+            font-weight: 700; font-size: 1rem; text-decoration: none; border: none; cursor: pointer;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16, 185, 129, 0.5); }
+        .btn-sm { padding: 10px 18px; font-size: 0.9rem; border-radius: 10px; }
+        .btn-glow {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+        }
+        .btn-glow:hover { box-shadow: 0 14px 32px rgba(6, 182, 212, 0.5); }
+
+        /* HERO SECTION */
+        .hero {
+            background: radial-gradient(circle at 15% 20%, #1e1b4b 0%, #090d16 65%);
+            color: #fff; padding: 72px 0 84px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ""; position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.18), transparent 70%);
+            top: -100px; right: -100px; pointer-events: none;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
+        .pill-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc; padding: 7px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 2.75rem; line-height: 1.15; font-weight: 900; margin-bottom: 20px; }
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, #34d399, #38bdf8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-lead { font-size: 1.15rem; color: #cbd5e1; margin-bottom: 30px; max-width: 600px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 36px; }
+        .hero-phone-box {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+            padding: 10px 18px; border-radius: 12px; display: flex; flex-direction: column;
+        }
+        .hero-phone-box small { color: #94a3b8; font-size: 0.75rem; }
+        .hero-phone-box a { color: #fff; font-weight: 800; font-size: 1.05rem; text-decoration: none; }
+
+        .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; }
+        .metric-val { font-family: 'Montserrat', sans-serif; font-size: 1.75rem; font-weight: 800; color: #34d399; }
+        .metric-lbl { font-size: 0.85rem; color: #94a3b8; }
+
+        /* TEACHER CARD IN HERO */
+        .profile-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 24px; padding: 28px; text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+        }
+        .photo-wrapper {
+            width: 190px; height: 190px; margin: 0 auto 18px; border-radius: 50%;
+            padding: 5px; background: linear-gradient(135deg, #38bdf8, #10b981, #818cf8);
+            position: relative;
+        }
+        .photo-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; background: #1e293b;
+        }
+        .verified-badge {
+            position: absolute; bottom: 6px; right: 6px; background: #10b981; color: #fff;
+            font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 20px;
+            border: 2px solid #0f172a;
+        }
+        .profile-card h3 { font-size: 1.3rem; color: #fff; margin-bottom: 6px; }
+        .profile-role { color: #38bdf8; font-weight: 600; font-size: 0.9rem; margin-bottom: 16px; }
+        .profile-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+        .p-tag { background: rgba(255,255,255,0.08); color: #e2e8f0; font-size: 0.78rem; padding: 5px 10px; border-radius: 8px; }
+        .profile-quote { font-size: 0.88rem; color: #94a3b8; font-style: italic; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+
+        /* SECTIONS GENERAL */
+        section { padding: 76px 0; }
+        .sec-head { text-align: center; max-width: 720px; margin: 0 auto 50px; }
+        .sec-tag { color: var(--primary); font-weight: 800; text-transform: uppercase; font-size: 0.82rem; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+        .sec-head h2 { font-size: 2.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; }
+        .sec-head p { color: var(--text-muted); font-size: 1.05rem; }
+
+        /* PAIN -> SOLUTION CARDS */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+        .feature-card {
+            background: var(--card-bg); border-radius: 20px; padding: 30px;
+            border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            transition: transform 0.25s ease;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .icon-circle {
+            width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 800; margin-bottom: 18px;
+        }
+        .ic-blue { background: #e0e7ff; color: #4f46e5; }
+        .ic-green { background: #d1fae5; color: #059669; }
+        .ic-amber { background: #fef3c7; color: #d97706; }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* OGE PROGRAM BLOCK */
+        .program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .prog-item {
+            background: #fff; border-radius: 16px; padding: 24px; border-left: 5px solid var(--primary);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03); display: flex; gap: 16px; align-items: flex-start;
+        }
+        .prog-num {
+            background: var(--primary); color: #fff; font-weight: 800; font-family: 'Montserrat', sans-serif;
+            min-width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+        }
+        .prog-item h4 { font-size: 1.08rem; margin-bottom: 6px; }
+        .prog-item p { font-size: 0.92rem; color: var(--text-muted); }
+
+        /* PRICING */
+        .pricing-section { background: #eef2ff; }
+        .price-card {
+            background: #fff; border-radius: 22px; padding: 32px; border: 1px solid #cbd5e1;
+            display: flex; flex-direction: column; justify-content: space-between; position: relative;
+        }
+        .price-card.hit {
+            border: 3px solid var(--accent); box-shadow: 0 20px 45px rgba(16, 185, 129, 0.16);
+            transform: scale(1.03);
+        }
+        .hit-badge {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(90deg, #10b981, #059669); color: #fff;
+            font-size: 0.78rem; font-weight: 800; padding: 5px 16px; border-radius: 20px; white-space: nowrap;
+        }
+        .price-amount { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--text-dark); margin: 16px 0 4px; }
+        .price-amount span { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+        .check-list { list-style: none; margin: 20px 0 28px; }
+        .check-list li { padding-left: 26px; position: relative; margin-bottom: 11px; font-size: 0.95rem; color: #334155; }
+        .check-list li::before { content: "✔"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+        /* REVIEWS */
+        .review-card { background: #fff; padding: 26px; border-radius: 18px; border: 1px solid #e2e8f0; }
+        .stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 10px; }
+        .review-text { font-size: 0.95rem; color: #334155; margin-bottom: 16px; }
+        .review-author { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+
+        /* CTA & LEAD MAGNET */
+        .cta-banner {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f766e 100%);
+            border-radius: 28px; padding: 52px; color: #fff;
+            display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+            box-shadow: 0 25px 55px rgba(30, 27, 75, 0.35);
+        }
+        .cta-banner h2 { font-size: 2rem; margin-bottom: 14px; line-height: 1.25; }
+        .cta-banner p { color: #e0e7ff; margin-bottom: 22px; font-size: 1.05rem; }
+        .contact-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+        .c-pill {
+            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+            color: #fff; padding: 10px 18px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .c-pill:hover { background: rgba(255,255,255,0.22); }
+
+        .lead-form { background: #fff; padding: 30px; border-radius: 20px; color: var(--text-dark); }
+        .lead-form h3 { font-size: 1.25rem; margin-bottom: 6px; color: var(--primary); }
+        .lead-form p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+        .lead-form input, .lead-form select {
+            width: 100%; padding: 13px 15px; margin-bottom: 12px; border: 1.5px solid #cbd5e1;
+            border-radius: 10px; font-size: 0.95rem; font-family: 'Inter', sans-serif;
+        }
+        .lead-form input:focus, .lead-form select:focus { outline: none; border-color: var(--primary); }
+
+        /* FOOTER & FLOATING CALL */
+        footer { background: #090d16; color: #94a3b8; padding: 48px 0 36px; text-align: center; }
+        .footer-phone { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 800; color: #34d399; text-decoration: none; display: inline-block; margin: 10px 0; }
+        .floating-call {
+            position: fixed; bottom: 22px; right: 22px; z-index: 999;
+            background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+            padding: 14px 22px; border-radius: 50px; font-weight: 800; text-decoration: none;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45); display: flex; align-items: center; gap: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .grid-3, .program-grid, .cta-banner { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .price-card.hit { transform: none; }
+            .cta-banner { padding: 30px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">🧪 <span>ChemPro</span> | Сахибгареев С.Р.</a>
+        <nav class="nav-menu">
+            <a href="#why">Преимущества</a>
+            <a href="#program">Программа ОГЭ</a>
+            <a href="#pricing">Тарифы</a>
+            <a href="#reviews">Отзывы</a>
+        </nav>
+        <div class="header-contacts">
+            <a href="tel:+79677884866" class="phone-link">📞 8 (967) 788-48-66</a>
+            <a href="#signup" class="btn btn-sm">Записаться</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <div class="pill-badge">🔥 Набор на подготовку к ОГЭ и ЕГЭ 2026/2027 открыт</div>
+            <h1>Химия на <span class="highlight">«5» (34–38 баллов)</span> с кандидатом химических наук</h1>
+            <p class="hero-lead">Понятная система подготовки к ОГЭ и ЕГЭ без скучной зубрежки. Учу понимать логику реакций, решать сложные задачи и уверенно выполнять реальный лабораторный эксперимент.</p>
+            
+            <div class="hero-actions">
+                <a href="#signup" class="btn">🎁 Бесплатный пробный урок + гайд ОГЭ</a>
+                <div class="hero-phone-box">
+                    <small>Быстрая запись по телефону / WhatsApp / TG:</small>
+                    <a href="tel:+79677884866">8 (967) 788-48-66</a>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div>
+                    <div class="metric-val">10+ лет</div>
+                    <div class="metric-lbl">Опыт преподавания и подготовки к экзаменам</div>
+                </div>
+                <div>
+                    <div class="metric-val">4.9 ★</div>
+                    <div class="metric-lbl">Рейтинг преподавателя по отзывам студентов и учеников</div>
+                </div>
+                <div>
+                    <div class="metric-val">96%</div>
+                    <div class="metric-lbl">Учеников сдают ОГЭ на «5», а ЕГЭ — на 82+ балла</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="photo-wrapper">
+                <!-- Фото преподавателя из открытого профиля / лаборатории -->
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=500&q=80" alt="Самат Рифович Сахибгареев — преподаватель химии" onerror="this.src='https://via.placeholder.com/300x300/1e3a8a/ffffff?text=Сахибгареев+С.Р.'">
+                <span class="verified-badge">к.х.н. • УГНТУ</span>
+            </div>
+            <h3>Сахибгареев Самат Рифович</h3>
+            <div class="profile-role">Кандидат химических наук, доцент кафедры ФОХ УГНТУ</div>
+            <div class="profile-tags">
+                <span class="p-tag">ОГЭ на 35+ баллов</span>
+                <span class="p-tag">ЕГЭ 85+</span>
+                <span class="p-tag">Автор 3 патентов РФ</span>
+                <span class="p-tag">Уфа и Онлайн</span>
+            </div>
+            <p class="profile-quote">«Химия — это не набор непонятных формул, а четкий конструктор. Как только ученик понимает правила игры, оценка меняется с тройки на твердую пятерку».</p>
+        </div>
+    </div>
+</section>
+
+<section id="why">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-tag">Почему родители выбирают меня</span>
+            <h2>Результат, за который не придется переживать</h2>
+            <p>Вместо шаблонных школьных пересказов — авторская методика вузовского преподавателя, адаптированная для 8–11 классов.</p>
+        </div>
+        <div class="grid-3">
+            <div class="feature-card">
+                <div class="icon-circle ic-blue">🧬</div>
+                <h3>Понимание вместо зубрежки</h3>
+                <p>Ученик научится сам определять, кто с кем реагирует, по таблице Менделеева и таблице растворимости, а не учить сотни уравнений наизусть.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-circle ic-green">⚗️</div>
+                <h3>Подготовка к реальному опыту (№ 24)</h3>
+                <p>Разбираем все качественные реакции, цвета осадков и правила техники безопасности, чтобы на экзамене уверенно забрать максимум за лабораторный эксперимент.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-circle ic-amber">📊</div>
+                <h3>Прозрачный контроль для родителей</h3>
+                <p>Каждый месяц пишем полноценный пробник ОГЭ/ЕГЭ с проверкой второй части по строгим критериям ФИПИ и подробным отчетом о прогрессе ребенка.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="program" style="background: #fff;">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-tag">Четкий план на 38 из 38 баллов</span>
+            <h2>Из чего состоит подготовка к ОГЭ по химии</h2>
+            <p>Закрываем все пробелы с самого нуля и доводим решение второй части до автоматизма.</p>
+        </div>
+        <div class="program-grid">
+            <div class="prog-item">
+                <div class="prog-num">01</div>
+                <div>
+                    <h4>Фундамент и таблица Менделеева (задания № 1–4)</h4>
+                    <p>Строение атома, степени окисления, виды химической связи и кристаллические решетки без единой ошибки.</p>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-num">02</div>
+                <div>
+                    <h4>Вся неорганика: кто с кем реагирует (задания № 5–11)</h4>
+                    <p>Оксиды, основания, кислоты, амфотерные соединения и соли. Исключения, на которых теряют баллы 70 % школьников.</p>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-num">03</div>
+                <div>
+                    <h4>ОВР и электронный баланс (задание № 20 — 3 балла)</h4>
+                    <p>Безошибочный алгоритм расстановки коэффициентов, определение окислителя и восстановителя по критериям экспертов.</p>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-num">04</div>
+                <div>
+                    <h4>Цепочки и ионные уравнения (задание № 21 — 4 балла)</h4>
+                    <p>Правила диссоциации, сокращенные ионные уравнения и скрытые переходы через нерастворимые соединения.</p>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-num">05</div>
+                <div>
+                    <h4>Расчетные задачи (задания № 18, 19, 22 — 5 баллов)</h4>
+                    <p>Массовая доля элемента и растворенного вещества, расчеты по уравнениям реакций с избытком, осадками и газами.</p>
+                </div>
+            </div>
+            <div class="prog-item">
+                <div class="prog-num">06</div>
+                <div>
+                    <h4>Мысленный и реальный эксперимент (№ 12, 23, 24 — 8 баллов)</h4>
+                    <p>Качественные реакции на ионы, правильное описание признаков (осадок, газ, цвет) и техника работы в лаборатории.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-tag">Тарифы и форматы</span>
+            <h2>Выберите удобный формат занятий</h2>
+            <p>Первое занятие-диагностика (30 минут) — бесплатно! Определим текущий балл и составим план подготовки.</p>
+        </div>
+        <div class="grid-3">
+            <div class="price-card">
+                <div>
+                    <h3>Мини-группа (3–5 учеников)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Группы формируются строго по уровню знаний. Максимум практики и командный драйв.</p>
+                    <div class="price-amount">1 100 ₽ <span>/ 60 мин</span></div>
+                    <ul class="check-list">
+                        <li>2 занятия в неделю по 60–90 минут</li>
+                        <li>Авторские рабочие тетради и гайды</li>
+                        <li>Проверка ДЗ с разбором каждой ошибки</li>
+                        <li>Ежемесячные пробные ОГЭ/ЕГЭ</li>
+                        <li>Чат поддержки с преподавателем</li>
+                    </ul>
+                </div>
+                <a href="#signup" class="btn btn-glow" style="width: 100%;">Записаться в группу</a>
+            </div>
+
+            <div class="price-card hit">
+                <div class="hit-badge">⭐ Выбор большинства родителей</div>
+                <div>
+                    <h3>Занятия в паре (2 ученика)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Почти индивидуальный формат по более выгодной цене. Идеально для подготовки с другом или одноклассником.</p>
+                    <div class="price-amount">1 600 ₽ <span>/ 60 мин</span></div>
+                    <ul class="check-list">
+                        <li>Персональный темп под двух учеников</li>
+                        <li>Полный разбор второй части экзамена</li>
+                        <li>Постановка техники лабораторного опыта № 24</li>
+                        <li>Регулярная обратная связь для родителей</li>
+                        <li>Все методические пособия в подарок</li>
+                    </ul>
+                </div>
+                <a href="#signup" class="btn" style="width: 100%;">Забронировать место</a>
+            </div>
+
+            <div class="price-card">
+                <div>
+                    <h3>Индивидуально (1 на 1)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">100 % внимания преподавателя. Для максимального балла (36–38 на ОГЭ / 90+ на ЕГЭ) или экстренного рывка.</p>
+                    <div class="price-amount">2 300 ₽ <span>/ 60 мин</span></div>
+                    <ul class="check-list">
+                        <li>Индивидуальная программа и гибкий график</li>
+                        <li>Глубокий разбор олимпиадных и сложных задач</li>
+                        <li>Очно в г. Уфа или онлайн на интерактивной доске</li>
+                        <li>Помощь с текущей школьной успеваемостью</li>
+                        <li>Личный контроль выполнения всех работ</li>
+                    </ul>
+                </div>
+                <a href="#signup" class="btn btn-glow" style="width: 100%;">Записаться индивидуально</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reviews">
+    <div class="container">
+        <div class="sec-head">
+            <span class="sec-tag">Отзывы учеников и родителей</span>
+            <h2>Реальные истории успеха</h2>
+        </div>
+        <div class="grid-3">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">«Пришли в октябре с твердой тройкой по химии и полным непониманием реакций. Самат Рифович за полгода разложил всё по полочкам. Сын сдал ОГЭ на 36 баллов из 38 (оценка 5) и поступил в медицинский класс!»</p>
+                <div class="review-author">Елена М., мама ученика 9 класса (г. Уфа)</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">«Самый крутой преподаватель! Объясняет так, что даже 20-е и 22-е задания кажутся легкими. Очень помогли авторские конспекты по цветам осадков и качественным реакциям — на реальном опыте сделал всё за 5 минут».</p>
+                <div class="review-author">Артем К., сдал ОГЭ на 37 баллов</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">«Занимались в паре с одноклассницей. Огромный плюс, что преподаватель — кандидат наук и работает в вузе: дает глубокое понимание предмета без воды. После ОГЭ на 5 продолжаем готовиться к ЕГЭ!»</p>
+                <div class="review-author">Алина Р., ученица 10 класса</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="signup">
+    <div class="container">
+        <div class="cta-banner">
+            <div>
+                <h2>Запишитесь на бесплатный пробный урок и получите большой гайд по ОГЭ в подарок!</h2>
+                <p>На диагностике за 30 минут я проверю текущий уровень знаний ученика, покажу 3 главных лайфхака для ОГЭ и подарю авторскую методичку по всем 24 заданиям.</p>
+                <div class="contact-pills">
+                    <a href="tel:+79677884866" class="c-pill">📞 Позвонить: 8 (967) 788-48-66</a>
+                    <a href="https://wa.me/79677884866" target="_blank" class="c-pill">💬 Написать в WhatsApp</a>
+                    <a href="https://t.me/+79677884866" target="_blank" class="c-pill">✈️ Написать в Telegram</a>
+                </div>
+            </div>
+
+            <div class="lead-form">
+                <h3>Оставить заявку на занятие</h3>
+                <p>Заполните форму — откроется чат с готовым сообщением, или просто позвоните по номеру <strong>8 (967) 788-48-66</strong>.</p>
+                <form onsubmit="sendApplication(event)">
+                    <input type="text" id="uName" placeholder="Ваше имя (родитель или ученик)" required>
+                    <input type="tel" id="uPhone" placeholder="Ваш телефон для связи" required>
+                    <select id="uGrade">
+                        <option value="ОГЭ по химии (9 класс)">ОГЭ по химии (9 класс)</option>
+                        <option value="Подготовка к ОГЭ с 8 класса">Подготовка к ОГЭ с 8 класса</option>
+                        <option value="ЕГЭ по химии (10–11 класс)">ЕГЭ по химии (10–11 класс)</option>
+                        <option value="Повышение успеваемости / Вуз">Повышение успеваемости / Вуз</option>
+                    </select>
+                    <select id="uFormat">
+                        <option value="Мини-группа (1 100 ₽)">Формат: Мини-группа (1 100 ₽)</option>
+                        <option value="Занятия в паре (1 600 ₽)">Формат: Занятия в паре (1 600 ₽)</option>
+                        <option value="Индивидуально (2 300 ₽)">Формат: Индивидуально (2 300 ₽)</option>
+                    </select>
+                    <button type="submit" class="btn" style="width: 100%;">Записаться на бесплатный урок</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p style="color: #fff; font-weight: 700; font-size: 1.1rem;">Сахибгареев Самат Рифович — репетитор по химии (к.х.н., доцент УГНТУ)</p>
+        <a href="tel:+79677884866" class="footer-phone">📞 8 (967) 788-48-66</a>
+        <p>Очные занятия в г. Уфа и онлайн по всей России • WhatsApp / Telegram: +7 (967) 788-48-66</p>
+        <p style="margin-top: 18px; font-size: 0.8rem; opacity: 0.7;">© 2026 Все права защищены.</p>
+    </div>
+</footer>
+
+<a href="tel:+79677884866" class="floating-call">📞 8 (967) 788-48-66</a>
+
+<script>
+    function sendApplication(e) {
+        e.preventDefault();
+        const name = document.getElementById('uName').value;
+        const phone = document.getElementById('uPhone').value;
+        const grade = document.getElementById('uGrade').value;
+        const format = document.getElementById('uFormat').value;
+        const msg = encodeURIComponent(
+            `Здравствуйте, Самат Рифович! Хочу записаться на бесплатный пробный урок по химии.
+` +
+            `Имя: ${name}
+Телефон: ${phone}
+Цель: ${grade}
+${format}`
+        );
+        window.open(`https://wa.me/79677884866?text=${msg}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
